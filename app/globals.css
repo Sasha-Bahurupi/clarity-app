@@ -1,0 +1,85 @@
+@import "tailwindcss";
+
+@theme {
+  --color-lavender-bg: #F5F0FF;
+  --color-lavender-surface: #FFFFFF;
+  --color-lavender-primary: #9B7EBD;
+  --color-lavender-primary-light: #C4B5FD;
+  --color-lavender-secondary: #E8E0F5;
+  --color-lavender-text: #2D2D2D;
+  --color-lavender-text-secondary: #6B6B6B;
+  --color-lavender-success: #4CAF50;
+  --color-lavender-warning: #FF9800;
+  --color-lavender-danger: #F44336;
+}
+
+:root {
+  --background: var(--color-lavender-bg);
+  --foreground: var(--color-lavender-text);
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: 'Inter', sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.card {
+  background-color: var(--color-lavender-surface);
+  border-radius: 16px;
+  padding: 16px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.streak {
+  background: linear-gradient(135deg, #FF6B6B, #FFE66D);
+  padding: 4px 12px;
+  border-radius: 20px;
+  color: white;
+  font-weight: bold;
+}
+
+.points-badge {
+  background: #FFD700;
+  color: #2D2D2D;
+  border-radius: 20px;
+  padding: 4px 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* Base button styles */
+.btn-primary {
+  background-color: var(--color-lavender-primary);
+  color: white;
+}
+
+.btn-primary:hover {
+  filter: brightness(0.9);
+}
+
+.btn-secondary {
+  background-color: var(--color-lavender-secondary);
+  color: var(--color-lavender-primary);
+}
+
+.btn-secondary:hover {
+  filter: brightness(0.95);
+}
+
+.btn-danger {
+  background-color: white;
+  color: var(--color-lavender-danger);
+}
+
+.btn-danger:hover {
+  background-color: #FFEBEE;
+}

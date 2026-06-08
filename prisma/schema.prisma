@@ -1,0 +1,112 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+model User {
+  id            String    @id @default(cuid())
+  email         String    @unique
+  name          String?
+  hashedPassword String?
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+  
+  tasks         Task[]
+  streaks       Streak[]
+  powerUps      PowerUp[]
+  visionItems   VisionItem[]
+  steps         Step[]
+  events        Event[]
+  preferences   Preference[]
+}
+
+model Task {
+  id            String    @id @default(cuid())
+  userId        String
+  title         String
+  deadline      DateTime?
+  reminderTime  DateTime?
+  completed     Boolean   @default(false)
+  priority      String    @default("Medium") // High, Medium, Low
+  category      String    @default("Other")
+  createdAt     DateTime  @default(now())
+  completedAt   DateTime?
+  
+  user          User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model Streak {
+  id              String    @id @default(cuid())
+  userId          String
+  date            DateTime
+  tasksCompleted  Int       @default(0)
+  dailyPoints     Int       @default(0)
+  
+  user            User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  @@unique([userId, date])
+}
+
+model PowerUp {
+  id            String    @id @default(cuid())
+  userId        String
+  type          String    // FOCUS_POTION, TIME_FREEZE, CLARITY_BOOST
+  quantity      Int       @default(1)
+  earnedDate    DateTime  @default(now())
+  usedDate      DateTime?
+  expiresDate   DateTime
+  
+  user          User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model VisionItem {
+  id            String    @id @default(cuid())
+  userId        String
+  imageUrl      String    // Local file path
+  caption       String?
+  position      Int       @default(0)
+  createdAt     DateTime  @default(now())
+  
+  user          User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model Step {
+  id            String    @id @default(cuid())
+  userId        String
+  date          DateTime
+  count         Int
+  source        String    @default("manual") // manual
+  
+  user          User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  @@unique([userId, date])
+}
+
+model Event {
+  id                    String    @id @default(cuid())
+  userId                String
+  title                 String
+  eventDate             DateTime
+  startTime             String?
+  endTime               String?
+  location              String?
+  notes                 String?
+  reminderMinutesBefore Int?
+  
+  user                  User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model Preference {
+  id            String    @id @default(cuid())
+  userId        String
+  key           String
+  value         String    // JSON string for complex values
+  
+  user          User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  @@unique([userId, key])
+}
